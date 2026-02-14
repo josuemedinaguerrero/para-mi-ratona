@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Mi Ratona ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&family=Cormorant+Garamond:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: #0a0a0a;
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+
+      #canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .hero-section {
+        text-align: center;
+        margin-bottom: 80px;
+        padding-top: 60px;
+        animation: fadeIn 2s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .title {
+        font-family: "Playfair Display", serif;
+        font-size: 5em;
+        font-weight: 600;
+        letter-spacing: 12px;
+        margin-bottom: 25px;
+        background: linear-gradient(45deg, #ff6b6b, #ee5a6f, #c44569);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-transform: uppercase;
+      }
+
+      .subtitle {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8em;
+        font-weight: 400;
+        color: #ccc;
+        letter-spacing: 4px;
+        margin-bottom: 15px;
+      }
+
+      .met-date {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.85em;
+        font-weight: 300;
+        color: #666;
+        font-style: italic;
+        letter-spacing: 2px;
+      }
+
+      .counter-container {
+        max-width: 900px;
+        margin: 0 auto 80px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 50px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      .counter-title {
+        font-family: "Playfair Display", serif;
+        text-align: center;
+        font-size: 2.2em;
+        font-weight: 500;
+        margin-bottom: 15px;
+        color: #fff;
+        letter-spacing: 6px;
+      }
+
+      .counter-subtitle {
+        font-family: "Cormorant Garamond", serif;
+        text-align: center;
+        font-size: 1.2em;
+        color: #888;
+        margin-bottom: 40px;
+        font-style: italic;
+      }
+
+      .counter-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+      }
+
+      .counter-box {
+        background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(200, 69, 105, 0.1));
+        border: 1px solid rgba(255, 107, 107, 0.2);
+        border-radius: 15px;
+        padding: 25px 15px;
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .counter-box:hover {
+        background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(200, 69, 105, 0.15));
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      }
+
+      .counter-number {
+        font-family: "Montserrat", sans-serif;
+        font-size: 3.5em;
+        font-weight: 200;
+        color: #ff6b6b;
+        display: block;
+        margin-bottom: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .counter-label {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.85em;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-weight: 300;
+      }
+
+      .message-card {
+        max-width: 800px;
+        margin: 0 auto 80px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 50px 40px;
+        text-align: center;
+      }
+
+      .message-card p {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4em;
+        line-height: 2;
+        color: #ccc;
+        margin-bottom: 25px;
+        font-weight: 400;
+      }
+
+      .message-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        text-align: center;
+        font-size: 3em;
+        font-weight: 500;
+        margin-bottom: 20px;
+        letter-spacing: 8px;
+        text-transform: uppercase;
+      }
+
+      .section-subtitle {
+        font-family: "Cormorant Garamond", serif;
+        text-align: center;
+        font-size: 1.3em;
+        color: #888;
+        margin-bottom: 60px;
+        font-style: italic;
+        font-weight: 300;
+      }
+
+      .gallery-section {
+        max-width: 1400px;
+        margin: 0 auto 100px;
+      }
+
+      .photos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .photo-item {
+        position: relative;
+        aspect-ratio: 3/4;
+        border-radius: 15px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .photo-item:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: rgba(255, 107, 107, 0.5);
+        box-shadow: 0 20px 50px rgba(255, 107, 107, 0.3);
+      }
+
+      .photo-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .photo-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .photo-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+        padding: 50px 20px 20px;
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+      }
+
+      .photo-item:hover .photo-caption {
+        transform: translateY(0);
+      }
+
+      .photo-caption-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1em;
+        color: #fff;
+        text-align: center;
+        font-style: italic;
+      }
+
+      .final-message {
+        text-align: center;
+        margin: 100px auto 50px;
+        max-width: 700px;
+      }
+
+      .message-button {
+        font-family: "Montserrat", sans-serif;
+        background: linear-gradient(45deg, #ff6b6b, #c44569);
+        border: none;
+        color: white;
+        padding: 22px 65px;
+        font-size: 1em;
+        font-weight: 500;
+        border-radius: 50px;
+        cursor: pointer;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      }
+
+      .message-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(255, 107, 107, 0.5);
+      }
+
+      .extra-section {
+        text-align: center;
+        margin: 60px auto 100px;
+        max-width: 700px;
+      }
+
+      .subtle-link {
+        font-family: "Cormorant Garamond", serif;
+        display: inline-block;
+        color: #999;
+        text-decoration: none;
+        font-size: 1.1em;
+        font-style: italic;
+        padding: 15px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        letter-spacing: 1px;
+      }
+
+      .subtle-link:hover {
+        color: #ff6b6b;
+        border-color: rgba(255, 107, 107, 0.3);
+        background: rgba(255, 107, 107, 0.05);
+        transform: translateY(-2px);
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        max-width: 90%;
+        max-height: 90vh;
+        border-radius: 10px;
+      }
+
+      .modal-content img {
+        max-width: 100%;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 30px;
+        right: 50px;
+        color: white;
+        font-size: 50px;
+        cursor: pointer;
+        z-index: 1001;
+        transition: transform 0.3s ease;
+        font-weight: 200;
+      }
+
+      .close-modal:hover {
+        transform: scale(1.2);
+      }
+
+      @media (max-width: 768px) {
+        .title {
+          font-size: 3em;
+          letter-spacing: 6px;
+        }
+
+        .subtitle {
+          font-size: 1.3em;
+        }
+
+        .counter-container {
+          padding: 30px 20px;
+        }
+
+        .counter-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 15px;
+        }
+
+        .counter-number {
+          font-size: 2.5em;
+        }
+
+        .photos-grid {
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+          gap: 20px;
+        }
+
+        .section-title {
+          font-size: 2.2em;
+          letter-spacing: 4px;
+        }
+
+        .message-card {
+          padding: 35px 25px;
+        }
+
+        .message-card p {
+          font-size: 1.2em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div class="content">
+      <div class="hero-section">
+        <h1 class="title">Para Ti, Ratona</h1>
+        <p class="subtitle">8 de Febrero, 2026</p>
+        <p class="met-date">Un 7 de enero de desconocidos, siempre agradeceré lo que haya pasado que nos llevó a ese primer saludo.</p>
+      </div>
+
+      <div class="counter-container">
+        <h2 class="counter-title">Juntos Desde</h2>
+        <p class="counter-subtitle">y contando cada momento...</p>
+        <div class="counter-grid">
+          <div class="counter-box">
+            <span class="counter-number" id="days">0</span>
+            <span class="counter-label">Días</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-number" id="hours">0</span>
+            <span class="counter-label">Horas</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-number" id="minutes">0</span>
+            <span class="counter-label">Minutos</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-number" id="seconds">0</span>
+            <span class="counter-label">Segundos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="message-card">
+       	<p>Gracias por ser tú, por lo especial que eres y por hacer que todo sea más fácil.</p>
+        <p>Esto apenas comienza y ya no quiero que termine nunca.</p>
+      </div>
+
+      <div class="gallery-section">
+        <h2 class="section-title">Momentos</h2>
+        <p class="section-subtitle">Porque cada uno cuenta</p>
+
+        <div class="photos-grid">
+          <!-- Foto 1: mari1 -->
+          <div class="photo-item" onclick="openModal(this)">
+            <img src="mari1.jpeg" alt="Mari">
+            <div class="photo-caption">
+              <p class="photo-caption-text">No te puedo prestar la tarea, pero te puedo enseñar a hacerla</p>
+            </div>
+          </div>
+
+          <!-- Foto 2: mari_kristel -->
+          <div class="photo-item" onclick="openModal(this)">
+            <img src="mari_kristel.jpeg" alt="Mari y Kristel">
+            <div class="photo-caption">
+              <p class="photo-caption-text">Amor de hermanas</p>
+            </div>
+          </div>
+
+          <!-- Foto 3: mari_bebe -->
+          <div class="photo-item" onclick="openModal(this)">
+            <img src="mari_bebe.jpeg" alt="Mari bebé">
+            <div class="photo-caption">
+              <p class="photo-caption-text">Ya eras linda desde siempre</p>
+            </div>
+          </div>
+
+          <!-- Foto 4: mari_blusa_negra -->
+          <div class="photo-item" onclick="openModal(this)">
+            <img src="mari_blusa_negra.jpeg" alt="Mari blusa negra">
+            <div class="photo-caption">
+              <p class="photo-caption-text">Simplemente perfecta</p>
+            </div>
+          </div>
+
+          <!-- Foto 5: mari_con_gato -->
+          <div class="photo-item" onclick="openModal(this)">
+            <img src="mari_con_gato.jpeg" alt="Mari con gato">
+            <div class="photo-caption">
+              <p class="photo-caption-text">Tuve celos de un gato por un momento</p>
+            </div>
+          </div>
+
+          <!-- Foto 6: mari_fuerte -->
+          <div class="photo-item" onclick="openModal(this)">
+            <img src="mari_fuerte.jpeg" alt="Mari fuerte">
+            <div class="photo-caption">
+              <p class="photo-caption-text">Y ese brazo de - 35</p>
+            </div>
+          </div>
+
+          <!-- Foto 7: personaje_favorito (Sukuna) -->
+          <div class="photo-item" onclick="openModal(this)">
+            <img src="personaje_favorito.jpeg" alt="Sukuna">
+            <div class="photo-caption">
+              <p class="photo-caption-text">Tu favorito el Sukumbias</p>
+            </div>
+          </div>
+
+          <!-- Foto 8: cow_mari -->
+          <div class="photo-item" onclick="openModal(this)">
+            <img src="cow_mari.jpeg" alt="Cow Mari">
+            <div class="photo-caption">
+              <p class="photo-caption-text">Mari sei</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-message">
+        <button class="message-button" onclick="showMessage()">klik on mi</button>
+      </div>
+
+      <div class="extra-section">
+        <a href="https://vt.tiktok.com/ZSmjaeRHD/" target="_blank" class="subtle-link">Gracias por la felicidad que le generas a mi vida</a>
+      </div>
+    </div>
+
+    <div id="modal" class="modal" onclick="closeModal()">
+      <span class="close-modal">&times;</span>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      // Three.js - Modelos 3D de corazones y gatos
+      let scene,
+        camera,
+        renderer,
+        hearts = [],
+        cats = [];
+
+      function createHeartShape() {
+        const shape = new THREE.Shape();
+        const x = 0,
+          y = 0;
+        shape.moveTo(x + 5, y + 5);
+        shape.bezierCurveTo(x + 5, y + 5, x + 4, y, x, y);
+        shape.bezierCurveTo(x - 6, y, x - 6, y + 7, x - 6, y + 7);
+        shape.bezierCurveTo(x - 6, y + 11, x - 3, y + 15.4, x + 5, y + 19);
+        shape.bezierCurveTo(x + 12, y + 15.4, x + 16, y + 11, x + 16, y + 7);
+        shape.bezierCurveTo(x + 16, y + 7, x + 16, y, x + 10, y);
+        shape.bezierCurveTo(x + 7, y, x + 5, y + 5, x + 5, y + 5);
+        return shape;
+      }
+
+      function createCatModel() {
+        const cat = new THREE.Group();
+
+        // Cuerpo del gato
+        const bodyGeometry = new THREE.SphereGeometry(1, 16, 16);
+        bodyGeometry.scale(1, 1.2, 0.9);
+        const catMaterial = new THREE.MeshPhongMaterial({
+          color: 0xffb6c1,
+          flatShading: true,
+        });
+        const body = new THREE.Mesh(bodyGeometry, catMaterial);
+        cat.add(body);
+
+        // Cabeza
+        const headGeometry = new THREE.SphereGeometry(0.7, 16, 16);
+        const head = new THREE.Mesh(headGeometry, catMaterial);
+        head.position.y = 1.5;
+        cat.add(head);
+
+        // Orejas
+        const earGeometry = new THREE.ConeGeometry(0.3, 0.6, 4);
+        const leftEar = new THREE.Mesh(earGeometry, catMaterial);
+        leftEar.position.set(-0.4, 2, 0);
+        cat.add(leftEar);
+
+        const rightEar = new THREE.Mesh(earGeometry, catMaterial);
+        rightEar.position.set(0.4, 2, 0);
+        cat.add(rightEar);
+
+        // Cola
+        const tailGeometry = new THREE.CylinderGeometry(0.1, 0.15, 1.5, 8);
+        const tail = new THREE.Mesh(tailGeometry, catMaterial);
+        tail.position.set(0, 0, -0.8);
+        tail.rotation.x = Math.PI / 3;
+        cat.add(tail);
+
+        return cat;
+      }
+
+      function initThree() {
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 35;
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x0a0a0a, 1);
+        document.getElementById("canvas-container").appendChild(renderer.domElement);
+
+        // Luz
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xff6b6b, 1, 100);
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
+
+        // Crear corazones 3D con diferentes estilos
+        const heartShape = createHeartShape();
+        const extrudeSettings = { depth: 2, bevelEnabled: true, bevelSegments: 2, steps: 2, bevelSize: 0.5, bevelThickness: 0.5 };
+        const heartGeometry = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+
+        for (let i = 0; i < 12; i++) {
+          const random = Math.random();
+          let heartMaterial;
+
+          // Diferentes estilos: wireframe, puntos, o sólido
+          if (random < 0.4) {
+            // Estilo wireframe (malla)
+            heartMaterial = new THREE.MeshPhongMaterial({
+              color: Math.random() > 0.5 ? 0xff6b6b : 0xff1744,
+              wireframe: true,
+              wireframeLinewidth: 2,
+            });
+          } else if (random < 0.7) {
+            // Estilo de puntos
+            heartMaterial = new THREE.PointsMaterial({
+              color: Math.random() > 0.5 ? 0xff6b6b : 0xff1744,
+              size: 0.15,
+              sizeAttenuation: true,
+            });
+          } else {
+            // Estilo sólido con flatShading
+            heartMaterial = new THREE.MeshPhongMaterial({
+              color: Math.random() > 0.5 ? 0xff6b6b : 0xff1744,
+              flatShading: true,
+            });
+          }
+
+          const heart =
+            heartMaterial.type === "PointsMaterial" ? new THREE.Points(heartGeometry, heartMaterial) : new THREE.Mesh(heartGeometry, heartMaterial);
+
+          heart.position.set((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80);
+
+          heart.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+
+          heart.scale.set(0.3, 0.3, 0.3);
+
+          heart.userData = {
+            rotationSpeed: {
+              x: (Math.random() - 0.5) * 0.02,
+              y: (Math.random() - 0.5) * 0.02,
+              z: (Math.random() - 0.5) * 0.02,
+            },
+            floatSpeed: Math.random() * 0.01 + 0.005,
+            floatOffset: Math.random() * Math.PI * 2,
+          };
+
+          scene.add(heart);
+          hearts.push(heart);
+        }
+
+        // Crear gatos 3D con diferentes estilos
+        for (let i = 0; i < 18; i++) {
+          const cat = createCatModel();
+          const random = Math.random();
+
+          // Aplicar diferentes materiales a todo el grupo del gato
+          cat.traverse((child) => {
+            if (child instanceof THREE.Mesh) {
+              if (random < 0.35) {
+                // Estilo wireframe (malla)
+                child.material = new THREE.MeshPhongMaterial({
+                  color: 0xffb6c1,
+                  wireframe: true,
+                  wireframeLinewidth: 1.5,
+                });
+              } else if (random < 0.65) {
+                // Estilo de puntos
+                const pointsMaterial = new THREE.PointsMaterial({
+                  color: 0xffb6c1,
+                  size: 0.12,
+                  sizeAttenuation: true,
+                });
+                const points = new THREE.Points(child.geometry, pointsMaterial);
+                points.position.copy(child.position);
+                points.rotation.copy(child.rotation);
+                cat.add(points);
+                child.visible = false;
+              }
+              // El resto mantiene el estilo sólido original
+            }
+          });
+
+          cat.position.set((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80, (Math.random() - 0.5) * 80);
+
+          cat.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+
+          const scale = Math.random() * 0.9 + 0.4;
+          cat.scale.set(scale, scale, scale);
+
+          cat.userData = {
+            rotationSpeed: {
+              x: (Math.random() - 0.5) * 0.015,
+              y: (Math.random() - 0.5) * 0.015,
+              z: (Math.random() - 0.5) * 0.015,
+            },
+            floatSpeed: Math.random() * 0.008 + 0.004,
+            floatOffset: Math.random() * Math.PI * 2,
+          };
+
+          scene.add(cat);
+          cats.push(cat);
+        }
+
+        // Algunas formas geométricas adicionales
+        const torusGeometry = new THREE.TorusGeometry(6, 1.5, 16, 100);
+        const torusMaterial = new THREE.MeshPhongMaterial({
+          color: 0xff6b6b,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.1,
+        });
+        const torus = new THREE.Mesh(torusGeometry, torusMaterial);
+        torus.position.set(20, -15, -20);
+        torus.userData = { rotationSpeed: { x: 0.003, y: 0.005 } };
+        scene.add(torus);
+        hearts.push(torus);
+
+        animate();
+      }
+
+      let time = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        time += 0.01;
+
+        // Animar corazones
+        hearts.forEach((heart) => {
+          heart.rotation.x += heart.userData.rotationSpeed.x;
+          heart.rotation.y += heart.userData.rotationSpeed.y;
+          if (heart.userData.rotationSpeed.z) {
+            heart.rotation.z += heart.userData.rotationSpeed.z;
+          }
+
+          // Movimiento flotante
+          if (heart.userData.floatSpeed) {
+            heart.position.y += Math.sin(time + heart.userData.floatOffset) * heart.userData.floatSpeed;
+          }
+        });
+
+        // Animar gatos
+        cats.forEach((cat) => {
+          cat.rotation.x += cat.userData.rotationSpeed.x;
+          cat.rotation.y += cat.userData.rotationSpeed.y;
+          cat.rotation.z += cat.userData.rotationSpeed.z;
+
+          cat.position.y += Math.sin(time + cat.userData.floatOffset) * cat.userData.floatSpeed;
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Efecto parallax con el mouse
+      document.addEventListener("mousemove", (e) => {
+        const mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        const mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+        camera.position.x = mouseX * 4;
+        camera.position.y = mouseY * 4;
+      });
+
+      initThree();
+
+      // Contador en tiempo real desde el 8 de febrero 2026
+      function updateCounter() {
+        const startDate = new Date("2026-02-08T00:00:00");
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours.toString().padStart(2, "0");
+        document.getElementById("minutes").textContent = minutes.toString().padStart(2, "0");
+        document.getElementById("seconds").textContent = seconds.toString().padStart(2, "0");
+      }
+
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      // Mensaje personalizado con referencias
+      function showMessage() {
+        const message = `TUS DATOS HAN SIDO CLONADOS ☠️☠️☠️ !!!
+
+Y sí, te seguiría queriendo si fueses una Aranara ❤️`;
+
+        alert(message);
+      }
+
+      // Modal para ver fotos
+      function openModal(card) {
+        const img = card.querySelector("img");
+        if (img) {
+          const modal = document.getElementById("modal");
+          const modalContent = document.getElementById("modalContent");
+          modalContent.innerHTML = '<img src="' + img.src + '" alt="' + img.alt + '">';
+          modal.style.display = "flex";
+        }
+      }
+
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+    </script>
+  </body>
+</html>
